@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>12.0</LangVersion>
+    <AssemblyName>OverTool</AssemblyName>
+    <RootNamespace>OverTool.App</RootNamespace>
+    <Version>1.1.0</Version>
+    <Product>OverTool</Product>
+    <Company>OverTool</Company>
+    <Description>Monitor hardware, ottimizzazione di Windows, overclock GPU e controllo ventole</Description>
+    <ApplicationIcon>Assets\overtool.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PlatformTarget>x64</PlatformTarget>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <!-- Leggerezza: meno thread GC, niente profilazione dinamica, memoria compattata piu' spesso -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
+    <ServerGarbageCollector>false</ServerGarbageCollector>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OverTool.Core\OverTool.Core.csproj" />
+    <!-- Sensori hardware integrati (temperature CPU, ventole, dischi). Aggiornare all'ultima versione stabile. -->
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\logo.png" />
+    <Resource Include="Assets\overtool.ico" />
+  </ItemGroup>
+
+</Project>

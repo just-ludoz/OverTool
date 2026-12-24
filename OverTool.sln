@@ -1,0 +1,34 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OverTool.Core", "src\OverTool.Core\OverTool.Core.csproj", "{D5F469E9-702B-417D-915D-5BE7EDB17E31}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OverTool.App", "src\OverTool.App\OverTool.App.csproj", "{3B1E5C0A-7F2D-4A6E-9C11-5D8E2A4F7B90}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OverTool.Tests", "tests\OverTool.Tests\OverTool.Tests.csproj", "{E45AD175-CD18-4184-8559-BDB979087021}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D5F469E9-702B-417D-915D-5BE7EDB17E31}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D5F469E9-702B-417D-915D-5BE7EDB17E31}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D5F469E9-702B-417D-915D-5BE7EDB17E31}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D5F469E9-702B-417D-915D-5BE7EDB17E31}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3B1E5C0A-7F2D-4A6E-9C11-5D8E2A4F7B90}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B1E5C0A-7F2D-4A6E-9C11-5D8E2A4F7B90}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B1E5C0A-7F2D-4A6E-9C11-5D8E2A4F7B90}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B1E5C0A-7F2D-4A6E-9C11-5D8E2A4F7B90}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E45AD175-CD18-4184-8559-BDB979087021}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E45AD175-CD18-4184-8559-BDB979087021}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E45AD175-CD18-4184-8559-BDB979087021}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E45AD175-CD18-4184-8559-BDB979087021}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

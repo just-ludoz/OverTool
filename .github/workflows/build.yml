@@ -18,8 +18,11 @@ jobs:
       with:
         dotnet-version: 8.0.x
 
+    - name: Run tests
+      run: dotnet run --project tests/OverTool.Tests -c Release
+
     - name: Publish EXE
-      run: dotnet publish -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true -o ./output
+      run: dotnet publish src/OverTool.App/OverTool.App.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true -o ./output
 
     - name: Upload EXE artifact
       uses: actions/upload-artifact@v4
