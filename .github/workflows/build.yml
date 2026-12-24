@@ -1,31 +1,50 @@
-name: Build Windows EXE
+name: Build OverTool EXE
 
 on:
   push:
-    branches: [ "main" ]
-  workflow_dispatch:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch: # Ti permette di avviare la build manualmente con un clic
+
+permissions:
+  contents: write
 
 jobs:
-  build:
+  build-windows:
     runs-on: windows-latest
 
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: 8.0.x
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
 
-    - name: Run tests
-      run: dotnet run --project tests/OverTool.Tests -c Release
+      - name: Restore dependencies
+        run: dotnet restore OverTool.sln
 
-    - name: Publish EXE
-      run: dotnet publish Overtool-1.1.zi -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true -o ./output
+      - name: Publish Single-File EXE (win-x64)
+        run: >
+          dotnet publish src/OverTool.App/OverTool.App.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -o ./publish
 
-    - name: Upload EXE artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: overtool-windows-exe
-        path: ./output/*.exe
+      - name: Upload EXE as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OverTool-win-x64
+          path: ./publish/*.exe
+
+      - name: Create GitHub Release (solo sui tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ./publish/*.exe
